@@ -2,6 +2,7 @@ pub type Input = &'static str;
 pub type Answer = u32;
 
 pub const INPUT: &str = include_str!("../../input/year2026/day0");
+pub const TEST_INPUT: &str = include_str!("../../input/year2026/test");
 pub const VALIDATION_PART_1: Answer = 42;
 pub const VALIDATION_PART_2: Answer = 42;
 
@@ -24,9 +25,6 @@ pub fn part2_opt(input: Input) -> Answer {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    const TEST_INPUT: Input = r"
-    ";
 
     #[test]
     fn test_part1() {
