@@ -1,3 +1,5 @@
+use std::hint::unreachable_unchecked;
+
 pub type Input = &'static str;
 pub type Answer = u32;
 
@@ -9,7 +11,7 @@ pub const VALIDATION_PART_2: [Answer; 3] = [33, 55, 103];
 
 const WAYPOINTS: &str = "roygbv";
 
-pub fn part1(input: Input) -> Answer {
+pub fn part1_base(input: Input) -> Answer {
     input
         .trim()
         .chars()
@@ -26,7 +28,32 @@ pub fn part1(input: Input) -> Answer {
 }
 
 pub fn part1_opt(input: Input) -> Answer {
-    part1(input)
+    const fn byte_to_index(b: u8) -> usize {
+        match b {
+            b'r' => 0,
+            b'o' => 1,
+            b'y' => 2,
+            b'g' => 3,
+            b'b' => 4,
+            b'v' => 5,
+            _ => unsafe { unreachable_unchecked() },
+        }
+    }
+
+    let mut run = 0;
+    let mut prev = 0;
+    let bytes = input.trim_end().as_bytes();
+    for b in bytes {
+        let current = byte_to_index(*b);
+        let delta = if current > prev {
+            current - prev
+        } else {
+            WAYPOINTS.len() - prev.abs_diff(current)
+        };
+        run += delta;
+        prev = current;
+    }
+    return run as u32;
 }
 
 pub fn part2(input: Input) -> Answer {
@@ -61,7 +88,15 @@ pub fn part2(input: Input) -> Answer {
 }
 
 pub fn part2_opt(input: Input) -> Answer {
-    part2(input)
+    let bytes = input.as_bytes();
+    let back_cost = [(b'o', 5), (b'y', 4), (b'g', 3), (b'b', 2), (b'v', 1)]
+        .iter()
+        .find_map(|(b, delta)| bytes.contains(b).then(|| delta))
+        .unwrap();
+
+    let run = (bytes.len() - 1) * 6 - *back_cost;
+
+    return run as u32;
 }
 
 #[cfg(test)]
@@ -73,23 +108,23 @@ mod tests {
         TEST_INPUT
             .lines()
             .zip(VALIDATION_PART_1)
-            .for_each(|(line, expected)| assert_eq!(part1(line), expected));
+            .for_each(|(line, expected)| assert_eq!(part1_base(line), expected));
     }
 
     #[test]
     fn solve_part1() {
-        println!("Solution part 1: {}", part1(INPUT));
+        println!("Solution part 1: {}", part1_base(INPUT));
     }
 
     #[test]
     fn equivalence_part1() {
-        assert_eq!(part1(INPUT), part1_opt(INPUT));
+        assert_eq!(part1_base(INPUT), part1_opt(INPUT));
     }
 
     #[test]
     fn test_part2() {
         TEST_INPUT_PART_2
-            .lines()
+            .split_inclusive('\n')
             .zip(VALIDATION_PART_2)
             .for_each(|(line, expected)| assert_eq!(part2(line), expected));
     }

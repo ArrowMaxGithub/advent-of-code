@@ -20,7 +20,7 @@ fn y2026d1p2(c: &mut Criterion) {
 fn y2026d2p1(c: &mut Criterion) {
     use advent_of_code::year2026::day2::*;
     let mut group = c.benchmark_group("y2026d2p1");
-    group.bench_function("base", |b| b.iter(|| part1(black_box(INPUT))));
+    group.bench_function("base", |b| b.iter(|| part1_base(black_box(INPUT))));
     group.bench_function("opt", |b| b.iter(|| part1_opt(black_box(INPUT))));
     group.finish();
 }
@@ -33,5 +33,5 @@ fn y2026d2p2(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, y2026d1p1, y2026d1p2);
+criterion_group!(benches, y2026d1p1, y2026d1p2, y2026d2p1, y2026d2p2);
 criterion_main!(benches);
