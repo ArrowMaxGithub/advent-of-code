@@ -5,11 +5,10 @@ pub const INPUT: &str = include_str!("../../input/year2026/day3");
 pub const TEST_INPUT: &str = include_str!("../../input/year2026/test3");
 pub const TEST_INPUT_PART_2: &str = include_str!("../../input/year2026/test3p2");
 pub const VALIDATION_PART_1: Answer = 2;
-pub const VALIDATION_PART_2: Answer = 5;
+pub const VALIDATION_PART_2: Answer = 6;
 
 pub fn part1_base(input: Input) -> Answer {
     let dim = input.split_once('\n').unwrap().0.len();
-    println!("map dimension: {dim}");
     let string = input.replace('\n', "");
     let map = string.as_bytes();
     map.iter()
@@ -19,7 +18,6 @@ pub fn part1_base(input: Input) -> Answer {
             // index is upper left hand corner of a possible square, search forward for other corners
             let x = index % dim;
             let y = index / dim;
-            println!("tree at: [{x}|{y}]");
             let mut square_count = 0;
             let rem_width = dim - x;
             let rem_height = dim - y;
@@ -31,7 +29,6 @@ pub fn part1_base(input: Input) -> Answer {
 
                 if [top_right, bot_left, bot_right].iter().all(|&b| b) {
                     square_count += 1;
-                    println!("square found with dim: {square_size}");
                 }
             }
             acc + square_count
@@ -44,7 +41,6 @@ pub fn part1_opt(input: Input) -> Answer {
 
 pub fn part2_base(input: Input) -> Answer {
     let dim = input.split_once('\n').unwrap().0.len();
-    println!("map dimension: {dim}");
     let string = input.replace('\n', "");
     let map = string.as_bytes();
     let trees: Vec<(usize, usize)> = map
@@ -98,10 +94,6 @@ pub fn part2_base(input: Input) -> Answer {
                         continue;
                     }
 
-                    println!(
-                        "square with trees: [{x0}, {y0}], [{x1}, {y1}], [{x2}, {y2}], [{x3}, {y3}]"
-                    );
-
                     squares += 1;
                 }
             }
@@ -112,7 +104,54 @@ pub fn part2_base(input: Input) -> Answer {
 }
 
 pub fn part2_opt(input: Input) -> Answer {
-    part2_base(input)
+    let dim = input.split_once('\n').unwrap().0.len();
+    let string = input.replace('\n', "");
+    let map = string.as_bytes();
+    let trees: Vec<(usize, usize)> = map
+        .iter()
+        .enumerate()
+        .filter_map(|(index, &b)| (b == b'#').then(|| (index % dim, index / dim)))
+        .collect();
+
+    let mut squares = 0;
+
+    for t0 in 0..trees.len() {
+        // Upper left corner
+        let (x0, y0) = trees[t0];
+
+        for t1 in 1..trees.len() {
+            // Upper right corner
+            let (x1, y1) = trees[t1];
+            let t1_valid = x1 > x0 && y1 >= y0;
+            if !t1_valid {
+                continue;
+            }
+
+            // Underflow checks
+            let (dx, dy) = (x1 - x0, y1 - y0);
+            if !(dy <= x0 && dy <= x1) {
+                continue;
+            }
+
+            // Test lower left corner
+            let (x2, y2) = (x0 - dy, y0 + dx);
+            let t2 = y2 * dim + x2;
+            let t2_valid = map.get(t2).is_some_and(|&b| b == b'#');
+
+            // Test lower right corner
+            let (x3, y3) = (x1 - dy, y1 + dx);
+            let t3 = y3 * dim + x3;
+            let t3_valid = map.get(t3).is_some_and(|&b| b == b'#');
+
+            let valid = t1_valid && t2_valid && t3_valid;
+
+            if valid {
+                squares += 1;
+            }
+        }
+    }
+
+    return squares as u32;
 }
 
 #[cfg(test)]
@@ -141,7 +180,7 @@ mod tests {
 
     #[test]
     fn solve_part2() {
-        eprintln!("Solution part 2: {}", part2_base(INPUT));
+        eprintln!("Solution part 2: {}", part2_opt(INPUT));
     }
 
     #[test]
