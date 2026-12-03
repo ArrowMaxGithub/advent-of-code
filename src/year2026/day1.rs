@@ -8,7 +8,7 @@ pub const TEST_INPUT: &str = include_str!("../../input/year2026/test1");
 pub const VALIDATION_PART_1: Answer = 186276;
 pub const VALIDATION_PART_2: Answer = 193050;
 
-pub fn part1(input: Input) -> Answer {
+pub fn part1_base(input: Input) -> Answer {
     let mut count = [(0, 0); 1000];
     input.lines().filter_map(|l| l.parse().ok()).for_each(|id| {
         count[id as usize].0 = id;
@@ -62,7 +62,7 @@ pub fn part1_opt(input: Input) -> Answer {
     bins.into_iter().filter_map(|b| b).take(3).product()
 }
 
-pub fn part2(input: Input) -> Answer {
+pub fn part2_base(input: Input) -> Answer {
     let mut count = [(0, 0); 1000];
     input.lines().filter_map(|l| l.parse().ok()).for_each(|id| {
         count[id as usize].0 = id;
@@ -120,31 +120,31 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(TEST_INPUT), VALIDATION_PART_1);
+        assert_eq!(part1_base(TEST_INPUT), VALIDATION_PART_1);
     }
 
     #[test]
     fn solve_part1() {
-        println!("Solution part 1: {}", part1(INPUT));
+        println!("Solution part 1: {}", part1_base(INPUT));
     }
 
     #[test]
     fn equivalence_part1() {
-        assert_eq!(part1(INPUT), part1_opt(INPUT));
+        assert_eq!(part1_base(INPUT), part1_opt(INPUT));
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(TEST_INPUT), VALIDATION_PART_2);
+        assert_eq!(part2_base(TEST_INPUT), VALIDATION_PART_2);
     }
 
     #[test]
     fn solve_part2() {
-        println!("Solution part 2: {}", part2(INPUT));
+        println!("Solution part 2: {}", part2_base(INPUT));
     }
 
     #[test]
     fn equivalence_part2() {
-        assert_eq!(part2(INPUT), part2_opt(INPUT));
+        assert_eq!(part2_base(INPUT), part2_opt(INPUT));
     }
 }

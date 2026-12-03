@@ -6,15 +6,15 @@ pub const TEST_INPUT: &str = include_str!("../../input/year2026/test0");
 pub const VALIDATION_PART_1: Answer = 42;
 pub const VALIDATION_PART_2: Answer = 42;
 
-pub fn part1(input: Input) -> Answer {
+pub fn part1_base(input: Input) -> Answer {
     todo!()
 }
 
 pub fn part1_opt(input: Input) -> Answer {
-    part1(input)
+    part1_base(input)
 }
 
-pub fn part2(input: Input) -> Answer {
+pub fn part2_opt(input: Input) -> Answer {
     todo!()
 }
 
