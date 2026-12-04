@@ -14,12 +14,12 @@ pub fn part1_opt(input: Input) -> Answer {
     part1_base(input)
 }
 
-pub fn part2_opt(input: Input) -> Answer {
+pub fn part2_base(input: Input) -> Answer {
     todo!()
 }
 
 pub fn part2_opt(input: Input) -> Answer {
-    part2(input)
+    part2_base(input)
 }
 
 #[cfg(test)]
@@ -28,17 +28,17 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(TEST_INPUT), VALIDATION_PART_1);
+        assert_eq!(part1_base(TEST_INPUT), VALIDATION_PART_1);
     }
 
     #[test]
     fn solve_part1() {
-        println!("Solution part 1: {}", part1(INPUT));
+        println!("Solution part 1: {}", part1_base(INPUT));
     }
 
     #[test]
     fn equivalence_part1() {
-        assert_eq!(part1(INPUT), part1_opt(INPUT));
+        assert_eq!(part1_base(INPUT), part1_opt(INPUT));
     }
 
     #[test]
@@ -48,7 +48,7 @@ mod tests {
 
     #[test]
     fn solve_part2() {
-        println!("Solution part 2: {}", part2(INPUT));
+        println!("Solution part 2: {}", part2_base(INPUT));
     }
 
     #[test]
