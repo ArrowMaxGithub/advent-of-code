@@ -1,3 +1,5 @@
+use crate::println;
+
 pub type Input = &'static str;
 pub type Answer = u32;
 
@@ -25,6 +27,7 @@ pub fn part2_opt(input: Input) -> Answer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::println;
 
     #[test]
     fn test_part1() {
@@ -43,7 +46,7 @@ mod tests {
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(TEST_INPUT), VALIDATION_PART_2);
+        assert_eq!(part2_base(TEST_INPUT), VALIDATION_PART_2);
     }
 
     #[test]
@@ -53,6 +56,6 @@ mod tests {
 
     #[test]
     fn equivalence_part2() {
-        assert_eq!(part2(INPUT), part2_opt(INPUT));
+        assert_eq!(part2_base(INPUT), part2_opt(INPUT));
     }
 }

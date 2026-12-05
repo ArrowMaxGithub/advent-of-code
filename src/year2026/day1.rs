@@ -103,7 +103,7 @@ pub fn part2_opt(input: Input) -> Answer {
             continue;
         }
 
-        let diff = (c - min_count) as usize;
+        let diff = (c.saturating_sub(1)) as usize;
         if diff <= 2 {
             let index = diff * 3 + bin_len[diff] % 3;
             bins[index] = Some(id as u32);
@@ -117,6 +117,7 @@ pub fn part2_opt(input: Input) -> Answer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::println;
 
     #[test]
     fn test_part1() {

@@ -102,6 +102,7 @@ pub fn part2_opt(input: Input) -> Answer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::println;
 
     #[test]
     fn test_part1() {
